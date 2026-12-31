@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Demo Electronics | Sample Store</title>
+<style>
+:root{--navy:#101d35;--navy2:#172946;--orange:#ff8a24;--ink:#172033;--muted:#687386;--bg:#f4f6f9;--line:#e4e8ef;--white:#fff;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.topbar{background:var(--navy);color:white;padding:15px 16px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0b172b25}.topinner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:39px;height:39px;border-radius:12px;background:var(--orange);display:grid;place-items:center;font-weight:900;color:var(--navy);font-size:19px}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{display:block;color:#c4cede;font-size:11px;margin-top:3px}.cartjump{border:1px solid #ffffff55;color:#fff;background:#ffffff12;border-radius:12px;padding:10px 13px;font-weight:700;white-space:nowrap}.cartjump span{background:var(--orange);color:var(--navy);border-radius:20px;padding:2px 7px;margin-left:5px}
+.sample{background:#fff1e5;color:#9a4a00;text-align:center;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+main{max-width:1100px;margin:auto;padding:18px 14px 50px}.hero{background:linear-gradient(125deg,var(--navy),#203b60);border-radius:24px;color:#fff;padding:25px 21px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:28px solid #ff8a2425;border-radius:50%;right:-65px;top:-65px}.eyebrow{color:#ffb36f;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.08;margin:10px 0}.hero p{color:#d8e1ed;line-height:1.55;margin:0;max-width:480px;font-size:14px}.hero .town{display:inline-flex;align-items:center;gap:6px;margin-top:17px;color:#fff;font-size:12px;background:#ffffff17;border:1px solid #ffffff25;padding:8px 11px;border-radius:30px}
+.toolbar{margin:22px 0 15px;display:grid;gap:11px}.searchwrap{position:relative}.searchwrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}.search{width:100%;height:49px;border:1px solid var(--line);border-radius:14px;padding:0 14px 0 43px;background:#fff;outline:none}.search:focus,.customer input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff8a241c}.filters{display:flex;gap:8px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{border:1px solid var(--line);background:#fff;color:#465267;border-radius:30px;padding:10px 15px;white-space:nowrap;font-size:12px;font-weight:700}.filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:20px 1px 12px}.sectionhead h2{font-size:20px;margin:0;color:var(--navy)}.sectionhead small{color:var(--muted);font-size:12px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.productart{height:130px;background:linear-gradient(145deg,#edf1f7,#f9fafc);display:grid;place-items:center;padding:13px}.productart svg{width:100%;height:100%;max-width:150px;max-height:115px}.productinfo{padding:12px;display:flex;flex-direction:column;flex:1}.category{color:#7b8493;text-transform:uppercase;font-size:9px;font-weight:800;letter-spacing:.8px}.product h3{font-size:13px;line-height:1.35;margin:6px 0 8px;min-height:35px}.price{font-weight:900;color:var(--navy);font-size:16px;margin-top:auto}.add{margin-top:11px;width:100%;border:0;background:var(--orange);color:#1b2638;border-radius:11px;padding:11px 8px;font-weight:800;font-size:12px;min-height:42px}.add:active,.primary:active{transform:scale(.98)}.empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);background:#fff;border-radius:16px;border:1px dashed var(--line)}
+.cartsection{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px}.carthead{display:flex;align-items:center;justify-content:space-between}.carthead h2{margin:0;color:var(--navy);font-size:20px}.carthead small{color:var(--muted)}.cartitems{margin:13px 0}.cartempty{color:var(--muted);font-size:13px;padding:17px 0;text-align:center}.cartitem{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.cartitem:last-child{border-bottom:0}.cartdetail{flex:1;min-width:0}.cartdetail strong{font-size:13px;display:block}.cartdetail small{color:var(--muted);font-size:12px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border:1px solid var(--line);background:#f7f8fa;border-radius:9px;font-weight:800}.qty b{font-size:13px;min-width:12px;text-align:center}.totalrow{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;font-weight:800}.totalrow strong{font-size:20px;color:var(--navy)}.customer{display:grid;gap:10px;margin-top:16px}.customer label{font-size:12px;font-weight:800;color:#465267}.customer input{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;margin-top:6px;outline:none}.primary{margin-top:14px;width:100%;border:0;background:#1d9b61;color:#fff;border-radius:12px;min-height:50px;font-weight:900;font-size:14px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0}.footer{text-align:center;color:#8992a1;font-size:11px;padding:25px 10px 5px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:white;padding:12px 17px;border-radius:30px;font-size:12px;z-index:20;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:620px){main{padding:25px 22px 60px}.hero{padding:38px}.toolbar{grid-template-columns:1fr auto;align-items:center}.filters{max-width:100%}.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.productart{height:155px}.productinfo{padding:15px}.product h3{font-size:14px}.cartsection{padding:22px}.customer{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.productart{height:165px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner"><div class="brand"><div class="logo">D</div><div><strong id="shopName">Demo Electronics</strong><small id="shopType">Phone accessories</small></div></div><button class="cartjump" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Cart <span id="cartCount">0</span></button></div></header>
+<div class="sample">Sample store · Demo products and prices</div>
+<main>
+<section class="hero"><div class="eyebrow">Everyday tech essentials</div><h1>Small upgrades.<br>Better everyday.</h1><p>Explore phone accessories and build your order. Add what you need, then send your list directly on WhatsApp.</p><div class="town">⌖ <span id="townLabel">Naivasha</span></div></section>
+<section class="toolbar"><div class="searchwrap"><span>⌕</span><input class="search" id="search" type="search" placeholder="Search accessories..." aria-label="Search products"></div><div class="filters" id="filters"></div></section>
+<div class="sectionhead"><h2>Shop products</h2><small id="resultCount"></small></div>
+<section class="products" id="products" aria-live="polite"></section>
+<section class="cartsection" id="cart"><div class="carthead"><h2>Your cart</h2><small id="cartSummary">0 items</small></div><div class="cartitems" id="cartItems"><div class="cartempty">Your cart is empty. Add a product to get started.</div></div><div class="totalrow"><span>Order total</span><strong id="total">KSh 0</strong></div>
+<div class="customer"><label>Your name<input id="customerName" type="text" autocomplete="name" placeholder="Enter your name"></label><label>Delivery area / pickup point<input id="deliveryArea" type="text" placeholder="e.g. Naivasha town"></label></div>
+<button class="primary" id="orderBtn" onclick="orderWhatsApp()">Order on WhatsApp ↗</button><p class="hint">This demo does not collect payments or confirm delivery. Your WhatsApp app will open with the order details for the shop to confirm.</p></section>
+<footer class="footer">Demo Electronics · Naivasha · Sample store</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+/* ===================== EDIT YOUR STORE HERE ===================== */
+const CONFIG = {
+  shopName: "Demo Electronics",
+  businessType: "Phone accessories",
+  town: "Naivasha",
+  whatsapp: "254702379589", // country code + number, no + or spaces
+  currency: "KSh",
+  products: [
+    {id:1,name:"USB-C Fast Charging Cable",price:450,category:"Cables",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><path d="M37 82 C18 54 54 25 83 48 S125 77 126 38" fill="none" stroke="#263c5e" stroke-width="9" stroke-linecap="round"/><rect x="116" y="25" width="20" height="24" rx="5" fill="#ff8a24"/><rect x="121" y="19" width="10" height="9" rx="2" fill="#263c5e"/><rect x="25" y="76" width="24" height="13" rx="5" fill="#ff8a24"/><path d="M31 80h12" stroke="#fff" stroke-width="2"/></svg>`},
+    {id:2,name:"20W USB-C Wall Charger",price:1200,category:"Chargers",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="18" width="64" height="77" rx="13" fill="#263c5e"/><rect x="62" y="30" width="36" height="29" rx="6" fill="#e9eef5"/><rect x="73" y="36" width="14" height="17" rx="3" fill="#ff8a24"/><path d="M65 95v9m30-9v9" stroke="#a9b6c8" stroke-width="5" stroke-linecap="round"/></svg>`},
+    {id:3,name:"Wireless Earbuds",price:1850,category:"Audio",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="45" y="55" width="70" height="43" rx="15" fill="#263c5e"/><path d="M57 57V34a13 13 0 0 1 26 0v17" fill="#fff" stroke="#263c5e" stroke-width="6" stroke-linecap="round"/><path d="M103 57V34a13 13 0 0 0-26 0v17" fill="#fff" stroke="#263c5e" stroke-width="6" stroke-linecap="round"/><path d="M80 65v15" stroke="#ff8a24" stroke-width="5" stroke-linecap="round"/></svg>`},
+    {id:4,name:"Protective Phone Case",price:650,category:"Protection",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="51" y="7" width="58" height="96" rx="13" fill="#263c5e"/><rect x="57" y="13" width="46" height="84" rx="9" fill="#ff8a24"/><rect x="63" y="20" width="17" height="17" rx="5" fill="#263c5e"/><circle cx="71" cy="28" r="4" fill="#dce5ef"/><path d="M82 86h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`},
+    {id:5,name:"Tempered Glass Screen Guard",price:350,category:"Protection",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="5" width="56" height="100" rx="8" fill="#dce6f1" stroke="#263c5e" stroke-width="4"/><rect x="59" y="14" width="42" height="81" rx="4" fill="#f9fbff"/><path d="M64 84L95 23M73 95l27-52" stroke="#ff8a24" stroke-width="3" opacity=".8"/><rect x="72" y="9" width="16" height="3" rx="2" fill="#263c5e"/></svg>`},
+    {id:6,name:"10,000mAh Power Bank",price:2200,category:"Power",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="31" y="25" width="98" height="65" rx="13" fill="#263c5e"/><rect x="43" y="38" width="74" height="39" rx="7" fill="#1b2b45"/><rect x="53" y="48" width="12" height="19" rx="3" fill="#ff8a24"/><rect x="72" y="48" width="12" height="19" rx="3" fill="#ff8a24"/><rect x="91" y="48" width="12" height="19" rx="3" fill="#ff8a24"/><path d="M75 20h10" stroke="#263c5e" stroke-width="5" stroke-linecap="round"/></svg>`},
+    {id:7,name:"Adjustable Phone Stand",price:700,category:"Stands",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="7" width="36" height="69" rx="7" fill="#263c5e" transform="rotate(8 80 42)"/><rect x="68" y="14" width="24" height="51" rx="3" fill="#ffb36f" transform="rotate(8 80 42)"/><path d="M81 73L58 98h48L81 73Z" fill="#263c5e"/><path d="M45 99h70" stroke="#ff8a24" stroke-width="7" stroke-linecap="round"/></svg>`},
+    {id:8,name:"Bluetooth Mini Speaker",price:1600,category:"Audio",svg:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="30" width="108" height="54" rx="27" fill="#263c5e"/><circle cx="54" cy="57" r="17" fill="#405b80"/><circle cx="54" cy="57" r="9" fill="#ff8a24"/><circle cx="106" cy="57" r="17" fill="#405b80"/><circle cx="106" cy="57" r="9" fill="#ff8a24"/><path d="M78 42v30m0-30l13 10-13 5 13 10-13 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+  ]
+};
+/* =================== END STORE CONFIGURATION =================== */
+const money = n => `${CONFIG.currency} ${Number(n).toLocaleString("en-KE")}`;
+let cart = {};
+let activeCategory = "All";
+const categories = ["All", ...new Set(CONFIG.products.map(p=>p.category))];
+document.getElementById("shopName").textContent=CONFIG.shopName;
+document.getElementById("shopType").textContent=CONFIG.businessType;
+document.getElementById("townLabel").textContent=CONFIG.town;
+document.title=`${CONFIG.shopName} | Sample Store`;
+const filters=document.getElementById("filters");
+categories.forEach(cat=>{const b=document.createElement("button");b.className="filter"+(cat==="All"?" active":"");b.textContent=cat;b.onclick=()=>{activeCategory=cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()};filters.appendChild(b)});
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=CONFIG.products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+ document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"}`;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="productart">${p.svg}</div><div class="productinfo"><span class="category">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${p.id})">＋ Add to cart</button></div></article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();toast("Added to cart")}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart).map(([id,qty])=>({product:CONFIG.products.find(p=>p.id===Number(id)),qty})).filter(x=>x.product);
+ const count=entries.reduce((s,x)=>s+x.qty,0),total=entries.reduce((s,x)=>s+x.product.price*x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartSummary").textContent=`${count} item${count===1?"":"s"}`;
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(({product:p,qty})=>`<div class="cartitem"><div class="cartdetail"><strong>${escapeHTML(p.name)}</strong><small>${money(p.price)} each · ${money(p.price*qty)}</small></div><div class="qty"><button aria-label="Decrease ${escapeHTML(p.name)} quantity" onclick="changeQty(${p.id},-1)">−</button><b>${qty}</b><button aria-label="Increase ${escapeHTML(p.name)} quantity" onclick="changeQty(${p.id},1)">+</button></div></div>`).join(""):`<div class="cartempty">Your cart is empty. Add a product to get started.</div>`;
+}
+function orderWhatsApp(){
+ const entries=Object.entries(cart).map(([id,qty])=>({product:CONFIG.products.find(p=>p.id===Number(id)),qty})).filter(x=>x.product);
+ if(!entries.length){toast("Add at least one product first");return}
+ const name=document.getElementById("customerName").value.trim();
+ const area=document.getElementById("deliveryArea").value.trim();
+ if(!name||!area){toast("Enter your name and delivery area");(!name?document.getElementById("customerName"):document.getElementById("deliveryArea")).focus();return}
+ const total=entries.reduce((s,x)=>s+x.product.price*x.qty,0);
+ const lines=entries.map(({product:p,qty})=>`• ${p.name} x${qty} — ${money(p.price*qty)}`).join("\n");
+ const message=`Hello ${CONFIG.shopName}, I'd like to place an order:\n\n${lines}\n\nTotal: ${money(total)}\nCustomer name: ${name}\nDelivery area / pickup point: ${area}\n\nPlease confirm availability and delivery/pickup details.`;
+ const phone=String(CONFIG.whatsapp).replace(/\D/g,"");
+ if(!phone){toast("Add the shop WhatsApp number in CONFIG");return}
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
+}
+let toastTimer;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
+document.getElementById("search").addEventListener("input",renderProducts);
+renderProducts();renderCart();
+</script>
+</body>
+</html>
